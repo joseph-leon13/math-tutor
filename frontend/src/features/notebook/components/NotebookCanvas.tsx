@@ -3,8 +3,8 @@
 // painting (rAF-coalesced, committed layer only redrawn when its inputs actually change).
 import {
   useCallback,
-  useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   type ReactNode,
   type WheelEvent,
@@ -22,10 +22,12 @@ import {
   type SelectionDraw,
   type ViewportInfo,
 } from "../render/drawLayers.ts";
+import { createPaintScheduler } from "../render/paintScheduler.ts";
 import { readInkPalette, type InkPalette } from "../render/inkPalette.ts";
 import styles from "./NotebookCanvas.module.css";
 
 interface NotebookCanvasProps {
+  penOnly: boolean;
   strokes: Stroke[];
   tool: Tool;
   color: InkColorKey;
@@ -61,6 +63,7 @@ const isSameSignature = (a: CommittedSignature | null, b: CommittedSignature): b
   a.palette === b.palette;
 
 export const NotebookCanvas = ({
+  penOnly,
   strokes,
   tool,
   color,
@@ -77,11 +80,10 @@ export const NotebookCanvas = ({
   const sizeRef = useRef({ width: 0, height: 0, dpr: 1 });
   const paletteRef = useRef<{ ink: InkPalette; accent: string } | null>(null);
   const lastCommittedRef = useRef<CommittedSignature | null>(null);
-  const frameRef = useRef(0);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     strokesRef.current = strokes;
-  });
+  }, [strokes]);
 
   const paintNow = useCallback(() => {
     const committedCtx = committedCanvasRef.current?.getContext("2d");
@@ -132,20 +134,19 @@ export const NotebookCanvas = ({
     });
   }, []);
 
-  const requestPaint = useCallback(() => {
-    if (frameRef.current !== 0) return;
-    frameRef.current = requestAnimationFrame(() => {
-      frameRef.current = 0;
-      paintNow();
-    });
-  }, [paintNow]);
+  const scheduler = useMemo(() => createPaintScheduler(), []);
+  const requestPaint = useCallback(() => scheduler.request(paintNow), [scheduler, paintNow]);
+  useLayoutEffect(() => scheduler.cancel, [scheduler]);
 
   const scrollBy = useCallback(
     (deltaY: number) => {
       const live = liveRef.current;
       const maxScroll = Math.max(0, PAGE_HEIGHT - sizeRef.current.height);
       live.scrollY = Math.min(Math.max(live.scrollY + deltaY, 0), maxScroll);
-      if (paperRef.current) paperRef.current.style.backgroundPositionY = `${-live.scrollY}px`;
+      if (paperRef.current) {
+        paperRef.current.style.backgroundPositionY = `${-live.scrollY}px`;
+        paperRef.current.style.setProperty("--page-offset", `${-live.scrollY}px`);
+      }
       requestPaint();
     },
     [requestPaint],
@@ -210,9 +211,8 @@ export const NotebookCanvas = ({
     }
   }, [tool, onSelectionChange, requestPaint]);
 
-  useEffect(() => () => cancelAnimationFrame(frameRef.current), []);
-
   const gestures = useCanvasGestures({
+    penOnly,
     canvasRef: overlayCanvasRef,
     liveRef,
     tool,
@@ -234,7 +234,11 @@ export const NotebookCanvas = ({
         ref={overlayCanvasRef}
         className={`${styles.layer} ${styles.overlay}`}
         role="img"
-        aria-label="Notebook page. Write with a pen, finger or mouse."
+        aria-label={
+          penOnly
+            ? "Notebook page. Write with a pen. Two fingers scroll."
+            : "Notebook page. Write with a pen, finger or mouse."
+        }
         onWheel={handleWheel}
         onContextMenu={(event) => event.preventDefault()}
         {...gestures}

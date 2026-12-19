@@ -12,6 +12,7 @@ export interface BackendInfo {
 
 export interface HealthSnapshot {
   status: string;
+  ocrHost: string | null;
   active: { id: string; label: string; latencyMs: number | null } | null;
   backends: BackendInfo[];
 }
@@ -57,7 +58,9 @@ export const parseHealthPayload = (payload: unknown): HealthSnapshot | null => {
     active = { id, label, latencyMs: parseLatency(latency) };
   }
 
-  return { status: payload.status, active, backends };
+  const roles = router.active_roles;
+  const ocrHost = isRecord(roles) && typeof roles.ocr === "string" ? roles.ocr : null;
+  return { status: payload.status, active, backends, ocrHost };
 };
 
 export const fetchHealth = async (signal: AbortSignal): Promise<HealthResult> => {

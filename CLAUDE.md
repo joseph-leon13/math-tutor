@@ -32,9 +32,9 @@ original handoff; its "Windows / Tauri or Electron" assumption is superseded by 
 
 ```bash
 # backend
-cd backend && uv sync && uv run uvicorn notebook_tutor.main:app --reload --port 8000
+cd backend && uv sync && uv run uvicorn notebook_tutor.main:app --reload --port 8765
 cd backend && uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run lint-imports
-# frontend (dev server proxies /api → 127.0.0.1:8000)
+# frontend (dev server proxies /api → 127.0.0.1:8765)
 cd frontend && npm install && npm run dev
 cd frontend && npm run build && npm run lint && npm run format:check
 ```

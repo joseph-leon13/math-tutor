@@ -59,6 +59,7 @@ const capturePointer = (canvas: HTMLCanvasElement, pointerId: number) => {
 };
 
 export interface CanvasGestureOptions {
+  penOnly: boolean;
   canvasRef: RefObject<HTMLCanvasElement | null>;
   liveRef: RefObject<LiveState>;
   tool: Tool;
@@ -192,6 +193,7 @@ export const useCanvasGestures = (options: CanvasGestureOptions) => {
 
     if (event.pointerType === "pen") {
       penRef.current = { penDown: true, lastPenEventAt: now };
+      touchesRef.current.clear();
       // A palm/finger gesture already underway loses to the pen.
       if (gestureRef.current.kind !== "none") cancelGesture();
     } else if (event.pointerType === "touch") {
@@ -205,7 +207,8 @@ export const useCanvasGestures = (options: CanvasGestureOptions) => {
 
         return;
       }
-    } else if (event.button !== 0) {
+      if (optionsRef.current.penOnly) return;
+    } else if (event.button !== 0 || optionsRef.current.penOnly) {
       return;
     }
 

@@ -19,6 +19,12 @@ export const describeHealth = (result: HealthResult | null): PillView => {
   const { active, backends } = result.snapshot;
   if (!active) return { label: "No backend", detail: "", tone: "down" };
 
+  if (result.snapshot.ocrHost && result.snapshot.ocrHost !== active.id)
+    return {
+      label: active.label,
+      detail: " · OCR on " + result.snapshot.ocrHost,
+      tone: "degraded",
+    };
   const unavailable = backends.filter(
     (backend) => backend.id !== active.id && backend.status !== "online",
   );

@@ -29,3 +29,6 @@ frontend/dist/
 # Local agent memory (per-machine, never committed)
 .claude/agent-memory-local/
 **/.claude/agent-memory-local/
+
+# Local Pyodide files assembled by frontend scripts
+frontend/public/python/

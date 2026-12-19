@@ -126,3 +126,25 @@
     width: 80px;
   }
 }
+.current {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+@media (max-width: 1150px) {
+  .track,
+  .brandName {
+    display: none;
+  }
+  .header {
+    gap: 8px;
+    padding: 0 10px;
+  }
+}
+@media (max-width: 860px) {
+  .timer,
+  .current,
+  .brand {
+    display: none;
+  }
+}

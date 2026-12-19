@@ -34,8 +34,10 @@ def settings(tmp_path: Path) -> Settings:
         _env_file=None,
         database_path=tmp_path / "tutor.sqlite3",
         frontend_dist_dir=tmp_path / "no-dist",
-        spark_base_url="http://spark.invalid/v1",
-        desktop_base_url="http://desktop.invalid/v1",
+        spark_tutor_base_url="http://spark.invalid:8000/v1",
+        spark_ocr_base_url="http://spark.invalid:8001/v1",
+        desktop_tutor_base_url="http://desktop.invalid:8080/v1",
+        desktop_ocr_base_url="http://desktop.invalid:8081/v1",
     )
 
 

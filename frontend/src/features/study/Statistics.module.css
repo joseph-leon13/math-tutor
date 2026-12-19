@@ -1,0 +1,85 @@
+.course {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(270px, 31%) minmax(0, 1fr);
+  gap: 24px;
+  max-width: 1250px;
+}
+.course aside {
+  position: sticky;
+  top: 0;
+  max-height: calc(100dvh - 170px);
+}
+.course article {
+  padding: clamp(18px, 3vw, 38px);
+  gap: 16px;
+}
+.course article p {
+  font-size: 16px;
+  line-height: 1.65;
+}
+.course article p.lead {
+  font-size: 19px;
+  color: var(--text);
+}
+.course article h1 {
+  margin-bottom: 0;
+}
+.outline {
+  display: grid;
+  gap: 4px;
+  overflow: auto;
+}
+.course .outline button {
+  display: grid;
+  grid-template-columns: 24px 1fr 16px;
+  align-items: center;
+  text-align: left;
+  gap: 6px;
+  border-color: transparent;
+}
+.outline span {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.course select {
+  max-width: 100%;
+  min-width: 0;
+}
+.course article select {
+  width: auto;
+}
+.explore {
+  display: grid;
+  gap: 8px;
+  background: var(--sunken);
+  padding: 18px;
+  border-radius: 16px;
+}
+.explore svg {
+  width: 100%;
+  max-height: 190px;
+  font-size: 13px;
+}
+.explore input[type="range"] {
+  width: 100%;
+  display: block;
+  accent-color: var(--accent);
+  padding: 0;
+}
+.explore output {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 900px), (max-height: 640px) {
+  .course {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .course aside {
+    position: static;
+    max-height: none;
+  }
+  .outline {
+    display: none;
+  }
+}

@@ -1,0 +1,79 @@
+.bar {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 4px 16px rgb(20 24 33 / 8%);
+  font-size: 13px;
+  color: var(--text2);
+  max-height: 36%;
+  overflow: auto;
+  flex-shrink: 0;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.bar strong {
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-size: 12px;
+}
+.preview {
+  flex: 1 1 120px;
+  overflow: auto;
+  color: var(--text);
+  font-size: 17px;
+  padding: 4px;
+}
+.bar :is(input, button, select) {
+  background: var(--surface);
+  border: 1px solid var(--line2);
+  border-radius: 10px;
+  color: var(--text);
+  min-height: 44px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 14px;
+}
+.bar input,
+.bar [role="alert"],
+.bar div[role="status"] {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.bar input {
+  font-family: monospace;
+  user-select: text;
+}
+.bar .confirm {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.bar [role="alert"] {
+  color: var(--warn-ink);
+  background: var(--warn-bg);
+  padding: 6px;
+  border-radius: 6px;
+}
+.alternative {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 8px;
+  background: var(--sunken);
+  border-radius: 10px;
+  overflow: auto;
+}
+.bar button[aria-pressed="true"] {
+  background: var(--accent-bg);
+  color: var(--accent-ink);
+}

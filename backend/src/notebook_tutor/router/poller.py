@@ -8,11 +8,11 @@ import contextlib
 import logging
 from collections.abc import Awaitable, Callable
 
-from notebook_tutor.router.models import BackendSpec, ProbeResult
+from notebook_tutor.router.models import BackendSpec, ModelRole, ProbeResult
 from notebook_tutor.router.policy import RouterPolicy
 
 logger = logging.getLogger(__name__)
-Probe = Callable[[BackendSpec], Awaitable[ProbeResult]]
+Probe = Callable[[BackendSpec, ModelRole], Awaitable[ProbeResult]]
 
 
 class HealthPoller:
@@ -25,16 +25,23 @@ class HealthPoller:
         self._task: asyncio.Task[None] | None = None
 
     async def poll_once(self) -> None:
-        """Probe all pollable backends concurrently; a raising probe counts as no answer."""
-        ids = self._policy.pollable_ids()
+        """Probe every pollable (backend, role) endpoint at once; a raising probe is no answer."""
+        targets = self._policy.pollable()
         outcomes = await asyncio.gather(
-            *(self._probe(self._policy.spec(i)) for i in ids), return_exceptions=True
+            *(self._probe(self._policy.spec(i), role) for i, role in targets),
+            return_exceptions=True,
         )
-        for backend_id, outcome in zip(ids, outcomes, strict=True):
+        for (backend_id, role), outcome in zip(targets, outcomes, strict=True):
             if isinstance(outcome, BaseException):
-                logger.warning("probe of %s raised %r", backend_id, outcome)
-                outcome = ProbeResult(ok=False)
-            self._policy.record_probe(backend_id, ok=outcome.ok, latency_ms=outcome.latency_ms)
+                logger.warning("probe of %s/%s raised %r", backend_id, role.value, outcome)
+                outcome = ProbeResult(ok=False, detail=f"probe failed ({type(outcome).__name__})")
+            self._policy.record_probe(
+                backend_id,
+                role,
+                ok=outcome.ok,
+                latency_ms=outcome.latency_ms,
+                detail=outcome.detail,
+            )
 
     async def _run(self) -> None:
         while True:

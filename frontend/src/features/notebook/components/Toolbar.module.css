@@ -108,3 +108,29 @@
     display: inline;
   }
 }
+.touch {
+  height: 44px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text2);
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.touch[aria-pressed="true"] {
+  background: var(--accent-bg);
+  color: var(--accent-ink);
+  border-color: var(--accent-line);
+}
+@media (max-width: 1150px) {
+  .toolbar {
+    gap: 0;
+  }
+  .divider {
+    display: none;
+  }
+  .primaryButton {
+    padding: 0 12px;
+  }
+}

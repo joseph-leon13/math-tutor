@@ -1,5 +1,6 @@
 """Composition root: builds the app, wires settings -> router -> gateway -> poller -> verifier."""
 
+import asyncio
 import logging
 import time
 from collections.abc import AsyncIterator
@@ -12,8 +13,10 @@ from notebook_tutor.api.errors import install_exception_handlers
 from notebook_tutor.api.static import install_frontend
 from notebook_tutor.api.v1.router import api_router
 from notebook_tutor.core.config import Settings, get_settings
+from notebook_tutor.db.compute import restore_preferences
+from notebook_tutor.db.migrate import upgrade
 from notebook_tutor.gateway import Gateway
-from notebook_tutor.router import BackendSpec, HealthPoller, RouterPolicy
+from notebook_tutor.router import BackendSpec, Endpoint, HealthPoller, ModelRole, RouterPolicy
 from notebook_tutor.router.specs import load_specs_from_yaml
 from notebook_tutor.runner import CheckRunner, SandboxRunner
 from notebook_tutor.verifier.sandbox import VerifierSandbox
@@ -29,15 +32,23 @@ def default_backend_specs(settings: Settings) -> list[BackendSpec]:
         BackendSpec(
             "spark",
             "Spark",
-            settings.spark_base_url,
-            {"tutor": settings.spark_tutor_model, "ocr": settings.spark_ocr_model},
+            {
+                ModelRole.TUTOR: Endpoint(
+                    settings.spark_tutor_base_url, settings.spark_tutor_model
+                ),
+                ModelRole.OCR: Endpoint(settings.spark_ocr_base_url, settings.spark_ocr_model),
+            },
             api_key=secret(settings.spark_api_key),
         ),
         BackendSpec(
             "desktop",
             "Desktop 5070",
-            settings.desktop_base_url,
-            {"tutor": settings.desktop_tutor_model, "ocr": settings.desktop_ocr_model},
+            {
+                ModelRole.TUTOR: Endpoint(
+                    settings.desktop_tutor_base_url, settings.desktop_tutor_model
+                ),
+                ModelRole.OCR: Endpoint(settings.desktop_ocr_base_url, settings.desktop_ocr_model),
+            },
             api_key=secret(settings.desktop_api_key),
         ),
     ]
@@ -75,6 +86,8 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        await asyncio.to_thread(upgrade, settings.database_url)
+        await restore_preferences(settings.database_path, policy)
         if start_poller:
             poller.start()
         try:

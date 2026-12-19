@@ -2,15 +2,23 @@
 import { ChevronDownIcon } from "../icons/Icons.tsx";
 import styles from "./ComputePill.module.css";
 import { describeHealth } from "./describeHealth.ts";
-import { useHealth } from "./useHealth.ts";
+import type { HealthResult } from "./healthClient.ts";
 
-export const ComputePill = () => {
-  const view = describeHealth(useHealth());
+export const ComputePill = ({
+  health,
+  onOpen,
+}: {
+  health: HealthResult | null;
+  onOpen: () => void;
+}) => {
+  const view = describeHealth(health);
 
   return (
-    <div
+    <button
+      type="button"
+      onClick={onOpen}
       className={styles.pill}
-      role="status"
+      aria-haspopup="dialog"
       aria-label={`Compute: ${view.label}${view.detail}`}
       data-tone={view.tone}
     >
@@ -18,6 +26,6 @@ export const ComputePill = () => {
       <span className={styles.label}>{view.label}</span>
       {view.detail && <span className={styles.detail}>{view.detail}</span>}
       <ChevronDownIcon size={14} />
-    </div>
+    </button>
   );
 };

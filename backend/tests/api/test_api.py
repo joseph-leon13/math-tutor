@@ -4,6 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from notebook_tutor.container import create_app
+from notebook_tutor.router import ModelRole
 from notebook_tutor.runner import InlineRunner
 
 
@@ -26,15 +27,15 @@ def test_health_shape_with_no_backend_online(client):
 
 def test_health_reports_active_backend_with_latency(client):
     policy = client.app.state.policy
-    policy.record_probe("spark", ok=True, latency_ms=42.04)
+    policy.record_probe("spark", ModelRole.TUTOR, ok=True, latency_ms=42.04)
     active = client.get("/api/v1/health").json()["router"]["active"]
     assert active == {"id": "spark", "label": "Spark", "latency_ms": 42.0}
 
 
 def test_health_shows_fallback_when_spark_is_away(client):
     policy = client.app.state.policy
-    policy.record_probe("spark", ok=True, latency_ms=40)
-    policy.record_probe("desktop", ok=True, latency_ms=80)
+    policy.record_probe("spark", ModelRole.TUTOR, ok=True, latency_ms=40)
+    policy.record_probe("desktop", ModelRole.TUTOR, ok=True, latency_ms=80)
     client.patch("/api/v1/backends/spark", json={"away_for_repair": True})
     router = client.get("/api/v1/health").json()["router"]
     assert router["active"]["id"] == "desktop"
@@ -91,7 +92,8 @@ def test_patch_backend_errors(client):
 
 
 def test_unconfigured_backend_cannot_be_enabled(settings):
-    settings.spark_base_url = None
+    settings.spark_tutor_base_url = None
+    settings.spark_ocr_base_url = None
     app = create_app(settings, check_runner=InlineRunner(), start_poller=False)
     with TestClient(app) as test_client:
         response = test_client.patch("/api/v1/backends/spark", json={"enabled": True})
@@ -198,3 +200,34 @@ def test_solve_reasons_over_the_api(client):
         "contradiction",
         "identity",
     ]
+
+
+def test_health_reports_per_role_status_and_keeps_the_pill_fields(client):
+    policy = client.app.state.policy
+    policy.record_probe("spark", ModelRole.TUTOR, ok=True, latency_ms=42.04)
+    policy.record_probe(
+        "spark",
+        ModelRole.OCR,
+        ok=False,
+        detail="model 'paddleocr-vl-1.8' is not loaded (serving: x)",
+    )
+    policy.record_probe("desktop", ModelRole.TUTOR, ok=True, latency_ms=80)
+    policy.record_probe("desktop", ModelRole.OCR, ok=True, latency_ms=20)
+    router = client.get("/api/v1/health").json()["router"]
+    # the fields the frontend pill already reads are unchanged
+    assert router["active"] == {"id": "spark", "label": "Spark", "latency_ms": 42.0}
+    assert [(b["id"], b["status"]) for b in router["backends"]] == [
+        ("spark", "online"),
+        ("desktop", "online"),
+    ]
+    spark = router["backends"][0]
+    assert spark["roles"]["tutor"] == {"status": "online", "latency_ms": 42.0, "detail": None}
+    assert spark["roles"]["ocr"]["detail"].startswith("model 'paddleocr-vl-1.8' is not loaded")
+    assert spark["endpoints"]["ocr"] == {
+        "base_url": "http://spark.invalid:8001/v1",
+        "model": "paddleocr-vl-1.8",
+    }
+    assert router["active_roles"] == {"tutor": "spark", "ocr": "desktop"}  # OCR failed over alone
+    backends = client.get("/api/v1/backends").json()
+    assert backends["active_roles"] == {"tutor": "spark", "ocr": "desktop"}
+    assert set(backends["backends"][0]["roles"]) == {"tutor", "ocr"}

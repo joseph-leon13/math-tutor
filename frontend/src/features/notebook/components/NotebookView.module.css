@@ -45,3 +45,9 @@
   font-size: 13px;
   font-weight: 500;
 }
+@media (orientation: portrait), (max-height: 800px) {
+  .notebook {
+    padding: 8px;
+    gap: 8px;
+  }
+}

@@ -10,12 +10,15 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "predev": "node scripts/python-assets.mjs",
+    "prebuild": "node scripts/python-assets.mjs"
   },
   "dependencies": {
     "idb": "8.0.4",
     "katex": "0.19.1",
     "perfect-freehand": "1.2.3",
+    "pyodide": "314.0.8",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

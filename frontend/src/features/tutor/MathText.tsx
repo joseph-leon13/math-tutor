@@ -18,18 +18,3 @@ export const Math = ({ tex, display = false }: MathProps) => {
 
   return <span dangerouslySetInnerHTML={{ __html: html }} />;
 };
-
-export type RichSegment = { kind: "text"; value: string } | { kind: "math"; value: string };
-
-/** Mixed prose + inline math, e.g. tutor step feedback. */
-export const RichText = ({ segments }: { segments: RichSegment[] }) => (
-  <>
-    {segments.map((segment, index) =>
-      segment.kind === "math" ? (
-        <Math key={index} tex={segment.value} />
-      ) : (
-        <span key={index}>{segment.value}</span>
-      ),
-    )}
-  </>
-);

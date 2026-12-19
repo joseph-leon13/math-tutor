@@ -4,8 +4,10 @@ from notebook_tutor.router.models import (
     BackendSpec,
     BackendStatus,
     BackendView,
+    Endpoint,
     ModelRole,
     ProbeResult,
+    RoleView,
     RouterSnapshot,
 )
 from notebook_tutor.router.policy import RouterPolicy
@@ -15,9 +17,11 @@ __all__ = [
     "BackendSpec",
     "BackendStatus",
     "BackendView",
+    "Endpoint",
     "HealthPoller",
     "ModelRole",
     "ProbeResult",
+    "RoleView",
     "RouterPolicy",
     "RouterSnapshot",
 ]

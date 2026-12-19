@@ -33,17 +33,20 @@ class Settings(BaseSettings):
     # Built SPA served at `/` when this directory exists.
     frontend_dist_dir: Path = BACKEND_ROOT.parent / "frontend" / "dist"
 
-    # Model backends (ADR 0002). A base URL left unset keeps the backend listed but unusable; no
-    # default points anywhere. `backends_config_path` (YAML) replaces these two default entries.
+    # Model backends (ADR 0002). One process serves one model, so each machine has one endpoint
+    # per role (tutor, ocr). A URL left empty keeps that endpoint listed but never used; no default
+    # points anywhere. `backends_config_path` (YAML) replaces these two default entries.
     backends_config_path: Path | None = None
-    spark_base_url: str | None = None  # e.g. http://spark.tailnet:8000/v1 (vLLM)
-    spark_api_key: SecretStr | None = None
-    spark_tutor_model: str = "Qwen3.6-35B-A3B"
-    spark_ocr_model: str = "Qwen3.6-35B-A3B"
-    desktop_base_url: str | None = None  # e.g. http://desktop.tailnet:8080/v1 (llama.cpp)
+    spark_tutor_base_url: str | None = None  # e.g. http://spark.taile769f6.ts.net:8000/v1 (vLLM)
+    spark_tutor_model: str = "qwen3.6-35b-a3b"  # the id GET /models must report
+    spark_ocr_base_url: str | None = None  # e.g. http://spark.taile769f6.ts.net:8001/v1
+    spark_ocr_model: str = "paddleocr-vl-1.8"
+    spark_api_key: SecretStr | None = None  # one key per machine, shared by both endpoints
+    desktop_tutor_base_url: str | None = None  # e.g. http://archlinux.taile769f6.ts.net:8080/v1
+    desktop_tutor_model: str = "gemma-4-12b-it"
+    desktop_ocr_base_url: str | None = None  # e.g. http://archlinux.taile769f6.ts.net:8081/v1
+    desktop_ocr_model: str = "paddleocr-vl-1.8"
     desktop_api_key: SecretStr | None = None
-    desktop_tutor_model: str = "gemma-4-12b-q4_k_m"
-    desktop_ocr_model: str = "gemma-4-12b-q4_k_m"
 
     # Router policy (HANDOFF "Router rules").
     health_poll_seconds: float = Field(default=5.0, gt=0)

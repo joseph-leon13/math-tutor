@@ -1,7 +1,8 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
-const backendTarget = "http://127.0.0.1:8000";
+// 8765, not 8000: an SSH LocalForward on the laptop holds 127.0.0.1:8000.
+const backendTarget = "http://127.0.0.1:8765";
 
 // base "./" keeps asset URLs relative so the backend can serve dist/ at "/".
 export default defineConfig({

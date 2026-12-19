@@ -6,8 +6,8 @@ requires-python = ">=3.12"
 dependencies = [
     "alembic==1.20.1",
     "fastapi==0.165.1",
+    "fsrs==6.3.4",
     "httpx==0.29.0",
-    
     "numpy==2.5.5",
     "openai==3.63.0",
     "pydantic==2.14.4",

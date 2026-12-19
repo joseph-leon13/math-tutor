@@ -116,3 +116,12 @@ describe("describeHealth", () => {
     expect(describeHealth(null).label).toBe("Checking…");
   });
 });
+
+it("keeps desktop OCR cadence independent of the Spark tutor", () => {
+  const snapshot = parseHealthPayload({
+    ...validPayload,
+    router: { ...validPayload.router, active_roles: { ocr: "desktop", tutor: "spark" } },
+  });
+  expect(snapshot?.ocrHost).toBe("desktop");
+  if (snapshot) expect(describeHealth({ kind: "ok", snapshot }).detail).toContain("desktop");
+});

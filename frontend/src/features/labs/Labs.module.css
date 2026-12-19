@@ -1,0 +1,74 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(275px, 29%) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+.exercise,
+.group,
+.grid,
+.keys {
+  display: grid;
+  gap: 8px;
+}
+.paper {
+  position: sticky;
+  top: 0;
+  display: flex;
+  min-width: 0;
+  height: max(540px, calc(100dvh - 175px));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--sunken);
+}
+.note {
+  font-size: 13px;
+  color: var(--muted);
+}
+.manual summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 10px 0;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+.exercise {
+  gap: 18px;
+}
+.groups {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.group {
+  min-width: 0;
+}
+.grid input[data-active="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.grid input {
+  min-width: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.keys {
+  grid-template-columns: repeat(4, minmax(44px, 78px));
+  gap: 6px;
+}
+.exercise .keys button {
+  padding-inline: 4px;
+  background: var(--sunken);
+}
+.exercise [role="alert"] {
+  color: var(--warn-ink);
+}
+@media (max-width: 780px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .paper {
+    position: static;
+    height: max(580px, 68dvh);
+  }
+}

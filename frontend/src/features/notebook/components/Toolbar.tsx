@@ -18,6 +18,8 @@ import type { InkColorKey, Tool } from "../model/types.ts";
 import styles from "./Toolbar.module.css";
 
 interface ToolbarProps {
+  penOnly: boolean;
+  togglePenOnly: () => void;
   tool: Tool;
   onToolChange: (tool: Tool) => void;
   color: InkColorKey;
@@ -122,6 +124,15 @@ export const Toolbar = (props: ToolbarProps) => {
         <RedoIcon />
       </button>
 
+      <button
+        type="button"
+        className={styles.touch}
+        aria-pressed={props.penOnly}
+        onClick={props.togglePenOnly}
+        title="Ignore finger drawing and keep two-finger scrolling"
+      >
+        Pen only
+      </button>
       <div className={styles.spacer} />
 
       <div className={styles.pageNav} role="group" aria-label="Pages">

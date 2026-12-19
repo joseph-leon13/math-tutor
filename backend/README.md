@@ -6,9 +6,9 @@ FastAPI + SymPy verifier + in-process Spark -> Desktop model router + SQLite. Py
 
 ```bash
 uv sync
-cp .env.example .env            # set TUTOR_SPARK_BASE_URL / TUTOR_DESKTOP_BASE_URL
+cp .env.example .env            # set the TUTOR_*_TUTOR_BASE_URL / *_OCR_BASE_URL endpoints
 uv run tutor-migrate            # creates data/tutor.sqlite3 (Alembic, forward-only)
-uv run uvicorn notebook_tutor.main:app --reload --port 8000
+uv run uvicorn notebook_tutor.main:app --reload --port 8765
 ```
 
 `../frontend/dist` is served at `/` when it exists at startup (restart after `npm run build`);
@@ -25,12 +25,26 @@ uv run pytest
 ## Config (env prefix `TUTOR_`)
 
 The `.env` file **beats** the shell environment (like `load_dotenv(override=True)`).
-`LOG_LEVEL`, `DATABASE_PATH`, `FRONTEND_DIST_DIR`, `SPARK_BASE_URL`, `SPARK_API_KEY`,
-`SPARK_TUTOR_MODEL`, `SPARK_OCR_MODEL`, `DESKTOP_*` (same four), `BACKENDS_CONFIG_PATH` (YAML
-replacing the two defaults: `backends: [{id, label, base_url, models: {tutor, ocr}, enabled}]`),
-`HEALTH_POLL_SECONDS` (5), `DOWN_AFTER_SECONDS` (10), `HEALTH_PROBE_TIMEOUT_SECONDS`,
-`MODEL_TIMEOUT_SECONDS`, `VERIFIER_SANDBOX`, `VERIFIER_STEP_TIMEOUT_SECONDS` (8),
-`VERIFIER_TOTAL_BUDGET_SECONDS` (30). A backend without a base URL stays listed as `unknown`.
+`LOG_LEVEL`, `DATABASE_PATH`, `FRONTEND_DIST_DIR`, `BACKENDS_CONFIG_PATH`, `HEALTH_POLL_SECONDS` (5),
+`DOWN_AFTER_SECONDS` (10), `HEALTH_PROBE_TIMEOUT_SECONDS`, `MODEL_TIMEOUT_SECONDS`, `VERIFIER_SANDBOX`,
+`VERIFIER_STEP_TIMEOUT_SECONDS` (8), `VERIFIER_TOTAL_BUDGET_SECONDS` (30), and per machine
+(`SPARK_*`, `DESKTOP_*`): `*_TUTOR_BASE_URL`, `*_TUTOR_MODEL`, `*_OCR_BASE_URL`, `*_OCR_MODEL`,
+`*_API_KEY` (one key per machine, shared by both endpoints). Defaults: spark `qwen3.6-35b-a3b` /
+`paddleocr-vl-1.8`, desktop `gemma-4-12b-it` / `paddleocr-vl-1.8`; every URL is empty.
+
+### Model serving (one process per model)
+
+Each machine has one OpenAI-compatible endpoint per role (`tutor`, `ocr`), e.g. Spark
+`http://spark.taile769f6.ts.net:8000/v1` (tutor) and `:8001/v1` (ocr); desktop
+`http://archlinux.taile769f6.ts.net:8080/v1` and `:8081/v1`. Every 5 s each configured endpoint is
+probed with `GET {base_url}/models`; it is up only if the expected model id is in `data[].id` (a
+different model loaded = that role is down, with the reason in `roles.<role>.detail`).
+Selection is per role, so the tutor can fail over to the desktop while OCR stays on the Spark; the
+sticky-per-problem and `away_for_repair` rules apply per role. A backend's own `status` (and the
+pill's `router.active`) is its tutor role's. `/api/v1/health` and `/api/v1/backends` report
+`roles: {tutor: {status, latency_ms, detail}, ocr: {...}}`, `endpoints`, and `active_roles`.
+The YAML form is `backends: [{id, label, endpoints: {tutor: {base_url, model}, ocr: {base_url,
+model}}, enabled}]` (unknown keys are rejected). An unconfigured endpoint stays `unknown`.
 
 ## Verifier notes
 
