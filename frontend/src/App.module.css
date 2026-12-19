@@ -1,0 +1,18 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--app);
+  color: var(--text);
+}
+
+.bodyLandscape,
+.bodyPortrait {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.bodyPortrait {
+  flex-direction: column;
+}

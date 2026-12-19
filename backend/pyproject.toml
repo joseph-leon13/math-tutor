@@ -1,0 +1,93 @@
+[project]
+name = "notebook-tutor"
+version = "0.1.0"
+description = "Personal Socratic math tutor backend: FastAPI, SymPy verifier, in-process model router."
+requires-python = ">=3.12"
+dependencies = [
+    "alembic==1.20.1",
+    "fastapi==0.165.1",
+    "httpx==0.29.0",
+    
+    "numpy==2.5.5",
+    "openai==3.63.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "pyyaml==6.0.4",
+    "sqlalchemy==2.1.9",
+    "sympy==1.14.0",
+    "uvicorn[standard]==0.55.0",
+]
+
+[project.scripts]
+tutor-migrate = "notebook_tutor.db.migrate:main"
+
+[build-system]
+requires = ["uv_build>=0.12.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "import-linter==2.17",
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "ruff==0.17.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--import-mode=importlib"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC"]
+
+[tool.importlinter]
+root_package = "notebook_tutor"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+id = "C1"
+name = "Model SDKs are imported only by the gateway seam (ADR 0002)"
+type = "forbidden"
+source_modules = ["notebook_tutor"]
+forbidden_modules = ["openai", "langchain_openai", "anthropic", "litellm", "torch", "transformers"]
+ignore_imports = ["notebook_tutor.gateway.client -> openai"]
+
+[[tool.importlinter.contracts]]
+id = "C2"
+name = "The verifier is a pure deterministic core (ADR 0003): no web, HTTP, gateway or DB"
+type = "forbidden"
+source_modules = ["notebook_tutor.verifier"]
+forbidden_modules = [
+    "fastapi",
+    "starlette",
+    "httpx",
+    "sqlalchemy",
+    "alembic",
+    "notebook_tutor.gateway",
+    "notebook_tutor.router",
+    "notebook_tutor.api",
+    "notebook_tutor.container",
+    "notebook_tutor.core",
+]
+
+[[tool.importlinter.contracts]]
+id = "C3"
+name = "The router policy knows nothing of HTTP or models"
+type = "forbidden"
+source_modules = ["notebook_tutor.router"]
+forbidden_modules = ["fastapi", "starlette", "httpx", "openai", "notebook_tutor.gateway"]
+
+[[tool.importlinter.contracts]]
+id = "C4"
+name = "SQLAlchemy and Alembic stay inside the db package"
+type = "forbidden"
+source_modules = ["notebook_tutor"]
+forbidden_modules = ["sqlalchemy", "alembic"]
+ignore_imports = ["notebook_tutor.db.** -> sqlalchemy", "notebook_tutor.db.** -> alembic"]

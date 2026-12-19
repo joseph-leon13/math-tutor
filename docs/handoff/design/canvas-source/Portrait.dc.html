@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Study session, portrait</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t-light{--app:#E9ECF0;--panel:#F6F7F9;--surface:#FFFFFF;--paper:#FFFFFF;--sunken:#F3F5F8;--seg:#E4E7EC;--seg-on:#FFFFFF;--line:#DDE1E7;--line2:#C9CED6;--text:#141821;--text2:#3A4250;--muted:#5B6474;--btn:#141821;--on-btn:#FFFFFF;--accent:#2952CC;--accent-ink:#1D3C9A;--accent-bg:#EEF2FC;--accent-line:#8FA6E6;--on-accent:#FFFFFF;--ok:#0E6E66;--ok-bg:#E3F1EF;--ok-ink:#0B5952;--warn:#C2550F;--warn-bg:#FDF0E6;--warn-ink:#9A3F0A;--ink:#1A2B6B;--ghost:#8A93A3;--dot:#CDD3DC;--margin:#F1C9B4}
+.t-dark{--app:#121316;--panel:#1B1C20;--surface:#25272C;--paper:#1F2024;--sunken:#2C2E34;--seg:#2C2E34;--seg-on:#474A52;--line:#383A41;--line2:#4A4D55;--text:#ECEDEF;--text2:#C4C7CE;--muted:#9DA2AC;--btn:#ECEDEF;--on-btn:#141518;--accent:#7C9BFF;--accent-ink:#B3C4FF;--accent-bg:#262F4A;--accent-line:#4F67B0;--on-accent:#0F1320;--ok:#4FC1B4;--ok-bg:#1B3330;--ok-ink:#86D9CE;--warn:#F2994A;--warn-bg:#3A2819;--warn-ink:#F7B57A;--ink:#D3DCFF;--ghost:#6E737D;--dot:#34363D;--margin:#4A3A33}
+a{color:var(--accent)}a:hover{color:var(--accent-ink)}
+button{font-family:inherit;cursor:pointer}
+.m{font-family:'STIX Two Text',serif}
+.ink{font-family:'Caveat',cursive;color:var(--ink);font-weight:600}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="width: 960px; height: 1440px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--app); font-family: Inter, system-ui, sans-serif; color: var(--text); overflow: hidden">
+<header style="height: 60px; flex-shrink: 0; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: var(--surface); border-bottom: 1px solid var(--line)">
+<a href="Mastery.dc.html" aria-label="Home" style="width: 32px; height: 32px; border-radius: 8px; background: var(--btn); color: var(--on-btn); display: flex; align-items: center; justify-content: center; font-family: 'STIX Two Text', serif; font-size: 20px; font-style: italic; text-decoration: none">∂</a>
+<span style="font-size: 14px; color: var(--muted)">Calc 1 › <span style="color: var(--text); font-weight: 500">Product + chain rule</span></span>
+<div style="flex: 1"></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 6px 12px; border-radius: 999px; background: var(--sunken); font-size: 13px"><div style="width: 80px; height: 6px; border-radius: 3px; background: var(--line)"><div style="width: 58%; height: 6px; border-radius: 3px; background: var(--accent)"></div></div><span style="color: var(--muted); font-variant-numeric: tabular-nums">17:24</span></div>
+<a href="PortraitSettings.dc.html" aria-label="Compute: Spark · 42 ms. Open compute settings" style="height: 44px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; color: var(--text2); text-decoration: none; white-space: nowrap"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--ok)"></span><span style="color: var(--text); font-weight: 500">Spark</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></a>
+<button style="height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; font-weight: 500; color: var(--text)">End</button>
+</header>
+<section aria-label="Tutor" style="flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; padding: 14px 20px 12px; background: var(--panel); border-bottom: 1px solid var(--line); border-radius: 0 0 20px 20px; box-shadow: 0 6px 20px rgba(0,0,0,0.06)">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 10px"><div style="width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px">T</div><span style="font-weight: 600; font-size: 15px">Tutor</span><span style="font-size: 13px; color: var(--muted)">Socratic · no spoilers</span></div>
+<div style="display: flex; gap: 8px; align-items: center">
+<div role="group" aria-label="Tutor mode" style="display: flex; padding: 3px; border-radius: 10px; background: var(--seg); font-size: 13px; font-weight: 500">
+<button style="height: 36px; padding: 0 12px; border: none; border-radius: 8px; background: var(--seg-on); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.15)">Guide</button>
+<button style="height: 36px; padding: 0 12px; border: none; border-radius: 8px; background: transparent; color: var(--text2)">Quiz</button>
+<button style="height: 36px; padding: 0 12px; border: none; border-radius: 8px; background: transparent; color: var(--text2)">Explain</button>
+</div>
+<button aria-label="Collapse tutor" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text2); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg></button>
+</div>
+</div>
+<div style="display: flex; gap: 14px; align-items: stretch">
+<div style="flex: 1.2; background: var(--surface); border: 2px solid var(--accent); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent)">Problem 3 of 6</span><span style="font-size: 12px; color: var(--muted)">Write below ↓</span></div>
+<span style="font-size: 15px">Differentiate, then factor:</span>
+<div class="m" style="font-size: 26px"><i>f</i>(<i>x</i>) = <i>x</i><sup style="font-size: 16px">2</sup> · <i>e</i><sup style="font-size: 16px">3<i>x</i></sup></div>
+<div style="display: flex; gap: 8px"><button style="height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; font-weight: 500; color: var(--text)">Hint · 0/3</button><button style="height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; font-weight: 500; color: var(--text)">Next step</button><button style="height: 44px; padding: 0 12px; border-radius: 10px; border: none; background: transparent; font-size: 14px; color: var(--muted)">Skip</button></div>
+</div>
+<div style="flex: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">Concept</span><span style="font-size: 12px; color: var(--muted)">Mastery 64%</span></div>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px">Product rule, with a chain inside</span>
+<div class="m" style="font-size: 20px">(<i>f g</i>)′ = <i>f</i> ′<i>g</i> + <i>f g</i> ′</div>
+<span style="font-size: 13px; line-height: 1.45; color: var(--text2)">Each factor takes a turn being differentiated while the other holds still.</span>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">Reading your page</span><span style="font-size: 12px; color: var(--muted)">Live</span></div>
+<div style="display: flex; gap: 10px">
+<div style="flex: 1; min-width: 0; display: flex; gap: 10px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px"><div style="width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; background: var(--ok); color: var(--on-accent); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></div><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600; color: var(--text)">Step 1 · Product rule</span><span style="font-size: 13px; color: var(--text2); line-height: 1.4">Right structure.</span></div></div>
+<div style="flex: 1; min-width: 0; display: flex; gap: 10px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px"><div style="width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; background: var(--ok); color: var(--on-accent); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></div><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600; color: var(--text)">Step 2 · Chain rule</span><span style="font-size: 13px; color: var(--text2); line-height: 1.4">The 3 came down.</span></div></div>
+<div style="flex: 1; min-width: 0; display: flex; gap: 10px; align-items: flex-start; background: var(--accent-bg); border: 1px dashed var(--accent-line); border-radius: 12px; padding: 10px 12px"><div style="width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; border: 2px solid var(--accent); box-sizing: border-box; display: flex; align-items: center; justify-content: center"><div style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent)"></div></div><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600; color: var(--accent-ink)">Step 3 · Factoring…</span><span style="font-size: 13px; color: var(--text2); line-height: 1.4">What do both terms share?</span></div></div>
+</div>
+<div style="display: flex; gap: 8px; align-items: center">
+<label for="askp" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask the tutor</label>
+<input id="askp" type="text" placeholder="Ask, or lasso ink and tap Ask" style="flex: 1; height: 44px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line2); background: var(--surface); font-size: 14px; font-family: inherit; color: var(--text)">
+<button type="button" aria-label="Speak to the tutor" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line2); background: var(--surface); color: var(--text2); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v4"></path></svg></button>
+</div>
+<div aria-hidden="true" style="align-self: center; width: 56px; height: 5px; border-radius: 3px; background: var(--line2)"></div>
+</section>
+<section aria-label="Notebook" style="flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 12px 16px 16px; gap: 10px">
+<div role="toolbar" aria-label="Pen tools" style="display: flex; align-items: center; gap: 4px; padding: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px">
+<button aria-label="Pen" style="width: 44px; height: 44px; border-radius: 10px; border: none; background: var(--btn); color: var(--on-btn); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></button><button aria-label="Highlighter" style="width: 44px; height: 44px; border-radius: 10px; border: none; background: transparent; color: var(--text2); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l-6 6v3h9l3-3M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"></path></svg></button><button aria-label="Eraser" style="width: 44px; height: 44px; border-radius: 10px; border: none; background: transparent; color: var(--text2); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10M5.5 13.5l7-7a2 2 0 0 1 2.8 0l3.2 3.2a2 2 0 0 1 0 2.8L12 19H8.5l-3-3a2 2 0 0 1 0-2.5z"></path></svg></button><button aria-label="Lasso select" style="width: 44px; height: 44px; border-radius: 10px; border: none; background: transparent; color: var(--text2); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="10" rx="8" ry="6" stroke-dasharray="3 3"></ellipse><path d="M8 15c-1 2 0 5 3 6"></path></svg></button><div style="width: 1px; height: 28px; background: var(--line); margin: 0 4px"></div><button aria-label="Ink color 1" aria-pressed="true" style="width: 44px; height: 44px; border-radius: 10px; border: none; background: transparent; display: flex; align-items: center; justify-content: center"><span style="width: 22px; height: 22px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink)"></span></button><button aria-label="Ink color 2" style="width: 44px; height: 44px; border-radius: 10px; border: none; background: transparent; display: flex; align-items: center; justify-content: center"><span style="width: 22px; height: 22px; border-radius: 50%; background: var(--text);"></span></button><button aria-label="Orange ink" style="width: 44px; height: 44px; border-radius: 10px; border: none; background: transparent; display: flex; align-items: center; justify-content: center"><span style="width: 22px; height: 22px; border-radius: 50%; background: var(--warn);"></span></button><div style="width: 1px; height: 28px; background: var(--line); margin: 0 4px"></div><button aria-label="Undo" style="width: 44px; height: 44px; border-radius: 10px; border: none; background: transparent; color: var(--text2); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"></path></svg></button>
+<div style="flex: 1"></div>
+<span style="font-size: 13px; color: var(--muted); padding: 0 6px">p. 2/4</span>
+<button style="height: 44px; padding: 0 16px; border-radius: 10px; border: none; background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>Check</button>
+</div>
+<div style="position: relative; flex: 1; background-color: var(--paper); background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px); background-size: 28px 28px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden">
+<div style="position: absolute; left: 56px; top: 0; bottom: 0; width: 1px; background: var(--margin)"></div>
+<div class="ink" style="position: absolute; left: 76px; top: 24px; font-size: 30px; color: var(--warn)">Problem 3</div>
+<div class="ink" style="position: absolute; left: 76px; top: 78px; font-size: 38px">f(x) = x² e<sup style="font-size: 24px">3x</sup></div>
+<div class="ink" style="position: absolute; left: 76px; top: 160px; font-size: 38px">f′(x) = 2x · e<sup style="font-size: 24px">3x</sup> + x² · (e<sup style="font-size: 24px">3x</sup>)′</div>
+<div style="position: absolute; left: 620px; top: 172px"><div style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 6px; border-radius: 999px; background: var(--ok-bg); color: var(--ok-ink); font-size: 13px; font-weight: 600"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>Step 1</div></div>
+<div class="ink" style="position: absolute; left: 136px; top: 242px; font-size: 38px">= 2x e<sup style="font-size: 24px">3x</sup> + 3x² e<sup style="font-size: 24px">3x</sup></div>
+<div style="position: absolute; left: 620px; top: 254px"><div style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 6px; border-radius: 999px; background: var(--ok-bg); color: var(--ok-ink); font-size: 13px; font-weight: 600"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>Step 2</div></div>
+<div class="ink" style="position: absolute; left: 136px; top: 324px; font-size: 38px">= x e<sup style="font-size: 24px">3x</sup> (2 + 3</div>
+<div style="position: absolute; left: 360px; top: 342px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px rgba(41,82,204,0.18)"></div>
+<div style="position: absolute; left: 400px; top: 336px; padding: 4px 10px; border-radius: 999px; background: var(--accent-bg); color: var(--accent-ink); font-size: 13px; font-weight: 500">Tracking your pen…</div>
+<div class="ink" style="position: absolute; left: 76px; top: 450px; font-size: 30px; color: var(--ghost)">scratch: d/dx e^(3x) → 3e^(3x) since d/dx(3x) = 3</div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08)">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">Ink read as</span><span class="m" style="font-size: 20px; flex: 1">= <i>x</i> <i>e</i><sup>3<i>x</i></sup> (2 + 3 …</span><span style="font-size: 13px; color: var(--text2)">98% sure</span>
+<button style="height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; font-weight: 500; color: var(--text)">Fix reading</button></div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":960,"height":1440}}'>
+class Component extends DCLogic {
+renderVals() {
+return { themeClass: 't-' + (this.props.theme ?? 'light') };
+}
+}
+</script>
+</body>
+</html>

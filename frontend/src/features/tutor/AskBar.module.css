@@ -1,0 +1,55 @@
+.form {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line2);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.input::placeholder {
+  color: var(--muted);
+}
+
+.micButton,
+.sendButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+
+.micButton {
+  border: 1px solid var(--line2);
+  background: var(--surface);
+  color: var(--text2);
+}
+
+.sendButton {
+  border: none;
+  background: var(--btn);
+  color: var(--on-btn);
+}
+
+/* Portrait drawer: no side padding gutter beyond the drawer's own. */
+:global([data-layout="portrait"]) .form {
+  padding: 0;
+  border-top: none;
+  background: transparent;
+}

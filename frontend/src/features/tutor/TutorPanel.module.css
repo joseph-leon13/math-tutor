@@ -1,0 +1,150 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 540px;
+  min-height: 0;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+}
+
+.panelBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  padding: 4px 24px 16px;
+  overflow-y: auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px 12px;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.identityText {
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tagline {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.headerControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.segmented {
+  display: flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--seg);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.segment {
+  height: 38px;
+  min-width: 44px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text2);
+}
+
+.segment[aria-pressed="true"] {
+  background: var(--seg-on);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgb(20 24 33 / 12%);
+}
+
+.collapseButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text2);
+}
+
+/* Portrait: tutor is a top drawer above the full-width notebook. */
+.drawer {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  max-height: 55%;
+  overflow-y: auto;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 4px 16px rgb(20 24 33 / 8%);
+}
+
+.drawer .header {
+  padding: 12px 20px 8px;
+}
+
+.drawerBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 20px 0;
+}
+
+.drawerCards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border: none;
+  background: transparent;
+}
+
+.handleBar {
+  width: 56px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--line2);
+}

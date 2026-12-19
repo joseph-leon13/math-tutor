@@ -1,0 +1,107 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.live {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.step[data-status="active"] {
+  border-style: dashed;
+  border-color: var(--accent-line);
+  background: var(--accent-bg);
+}
+
+.marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ok);
+  color: var(--on-accent);
+}
+
+.step[data-status="active"] .marker {
+  border: 2px solid var(--accent);
+  background: transparent;
+}
+
+.markerDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.stepText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.stepTitle {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.step[data-status="active"] .stepTitle {
+  color: var(--accent-ink);
+}
+
+.stepBody {
+  color: var(--text2);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* Portrait drawer: three steps in a row, as in design screen 03. */
+:global([data-layout="portrait"]) .list {
+  flex-direction: row;
+}
+
+:global([data-layout="portrait"]) .step {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+}

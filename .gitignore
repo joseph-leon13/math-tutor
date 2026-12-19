@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.import_linter_cache/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Local data
+backend/data/
+*.sqlite3
+*.db
+
+# Frontend
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Local agent memory (per-machine, never committed)
+.claude/agent-memory-local/
+**/.claude/agent-memory-local/

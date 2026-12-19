@@ -1,0 +1,15 @@
+__pycache__/
+*.py[oc]
+build/
+dist/
+*.egg-info
+.venv
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.ruff_cache/
+# Local SQLite database (created by tutor-migrate)
+data/*
+!data/.gitkeep
+.import_linter_cache/

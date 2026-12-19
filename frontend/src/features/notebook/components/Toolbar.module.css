@@ -1,0 +1,110 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.iconButton,
+.swatchButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text2);
+}
+
+.iconButton:hover:enabled {
+  background: var(--sunken);
+}
+
+.iconButton[aria-pressed="true"] {
+  background: var(--btn);
+  color: var(--on-btn);
+}
+
+.iconButton:disabled {
+  color: var(--ghost);
+  cursor: default;
+}
+
+.swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+}
+
+.swatchButton[aria-pressed="true"] .swatch {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px currentColor;
+}
+
+.divider {
+  width: 1px;
+  height: 28px;
+  margin: 0 4px;
+  background: var(--line);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.pageNav {
+  display: flex;
+  align-items: center;
+}
+
+.pageLabel {
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pageShort,
+.checkShort {
+  display: none;
+}
+
+.primaryButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  margin-left: 6px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.primaryButton:hover {
+  filter: brightness(1.08);
+}
+
+/* Portrait (2-in-1 rotated): compact labels, as in design screen 03. */
+@media (orientation: portrait) {
+  .pageLong,
+  .checkLong {
+    display: none;
+  }
+
+  .pageShort,
+  .checkShort {
+    display: inline;
+  }
+}
