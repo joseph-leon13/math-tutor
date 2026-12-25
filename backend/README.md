@@ -26,10 +26,10 @@ uv run pytest
 
 The `.env` file **beats** the shell environment (like `load_dotenv(override=True)`).
 `LOG_LEVEL`, `DATABASE_PATH`, `FRONTEND_DIST_DIR`, `BACKENDS_CONFIG_PATH`, `HEALTH_POLL_SECONDS` (5),
-`DOWN_AFTER_SECONDS` (10), `HEALTH_PROBE_TIMEOUT_SECONDS`, `MODEL_TIMEOUT_SECONDS`, `VERIFIER_SANDBOX`,
+`DOWN_AFTER_SECONDS` (10), `HEALTH_PROBE_TIMEOUT_SECONDS`, `MODEL_TIMEOUT_SECONDS`, `TUTOR_THINKING_TOKENS` (1500), `VERIFIER_SANDBOX`,
 `VERIFIER_STEP_TIMEOUT_SECONDS` (8), `VERIFIER_TOTAL_BUDGET_SECONDS` (30), and per machine
 (`SPARK_*`, `DESKTOP_*`): `*_TUTOR_BASE_URL`, `*_TUTOR_MODEL`, `*_OCR_BASE_URL`, `*_OCR_MODEL`,
-`*_API_KEY` (one key per machine, shared by both endpoints). Defaults: spark `qwen3.6-35b-a3b` /
+`*_API_KEY` (one key per machine, shared by both endpoints). Defaults: spark `mistral-5-nano` /
 `paddleocr-vl-1.8`, desktop `gemma-4-12b-it` / `paddleocr-vl-1.8`; every URL is empty.
 
 ### Model serving (one process per model)

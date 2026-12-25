@@ -75,6 +75,7 @@ def create_app(
         policy,
         probe_timeout_seconds=settings.health_probe_timeout_seconds,
         model_timeout_seconds=settings.model_timeout_seconds,
+        tutor_thinking_tokens=settings.tutor_thinking_tokens,
     )
     poller = HealthPoller(policy, gateway.probe, settings.health_poll_seconds)
     runner = check_runner or SandboxRunner(

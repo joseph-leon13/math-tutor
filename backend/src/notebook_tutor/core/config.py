@@ -37,8 +37,8 @@ class Settings(BaseSettings):
     # per role (tutor, ocr). A URL left empty keeps that endpoint listed but never used; no default
     # points anywhere. `backends_config_path` (YAML) replaces these two default entries.
     backends_config_path: Path | None = None
-    spark_tutor_base_url: str | None = None  # e.g. http://spark.taile769f6.ts.net:8000/v1 (vLLM)
-    spark_tutor_model: str = "qwen3.6-35b-a3b"  # the id GET /models must report
+    spark_tutor_base_url: str | None = None  # e.g. http://spark.taile769f6.ts.net:8000/v1
+    spark_tutor_model: str = "mistral-5-nano"  # the id GET /models must report
     spark_ocr_base_url: str | None = None  # e.g. http://spark.taile769f6.ts.net:8001/v1
     spark_ocr_model: str = "paddleocr-vl-1.8"
     spark_api_key: SecretStr | None = None  # one key per machine, shared by both endpoints
@@ -53,6 +53,8 @@ class Settings(BaseSettings):
     health_probe_timeout_seconds: float = Field(default=3.0, gt=0)
     down_after_seconds: float = Field(default=10.0, gt=0)
     model_timeout_seconds: float = Field(default=60.0, gt=0)
+    # Room for a tutor model that thinks before it answers. Added to the length of each answer.
+    tutor_thinking_tokens: int = Field(default=1500, ge=0)
 
     # Verifier sandbox (ADR 0003 + hostile-input guard).
     verifier_sandbox: bool = True

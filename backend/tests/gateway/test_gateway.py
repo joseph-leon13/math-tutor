@@ -125,6 +125,24 @@ def test_chat_uses_the_roles_own_endpoint_and_model(clock, monkeypatch):
     assert built == [("spark", TUTOR), ("spark", OCR)]
 
 
+def test_only_the_tutor_gets_room_to_think(clock, monkeypatch):
+    gateway, policy = gateway_with(lambda request: models_response(), clock)
+    gateway._tutor_thinking = 1500
+    limits = []
+
+    async def create(model, messages, **options):
+        limits.append(options.get("max_tokens"))
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content="ok"))])
+
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    monkeypatch.setattr(gateway, "_client_for", lambda backend_spec, role: client)
+    for role in (TUTOR, OCR):
+        policy.record_probe("spark", role, ok=True, latency_ms=1.0)
+        asyncio.run(gateway.chat(role, [], max_tokens=180))
+    asyncio.run(gateway.chat(TUTOR, []))
+    assert limits == [1680, 180, None]
+
+
 def test_a_failed_chat_marks_only_that_role_down_and_nothing_serving_is_a_clear_error(
     clock, monkeypatch
 ):

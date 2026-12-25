@@ -31,10 +31,12 @@ class Gateway:
         *,
         probe_timeout_seconds: float = 3.0,
         model_timeout_seconds: float = 60.0,
+        tutor_thinking_tokens: int = 0,
         transport: httpx.AsyncBaseTransport | None = None,
     ) -> None:
         self._policy = policy
         self._model_timeout = model_timeout_seconds
+        self._tutor_thinking = tutor_thinking_tokens
         self._http = httpx.AsyncClient(timeout=probe_timeout_seconds, transport=transport)
         self._clients: dict[tuple[str, ModelRole], AsyncOpenAI] = {}
 
@@ -178,6 +180,9 @@ class Gateway:
             raise NoBackendAvailableError(f"no backend is serving the {role.value!r} role")
         spec = self._policy.spec(backend_id)
         endpoint = spec.endpoints[role]
+        # Thinking counts towards max_tokens, and some tutor models can't switch it off.
+        if role is ModelRole.TUTOR and "max_tokens" in options:
+            options["max_tokens"] += self._tutor_thinking
         try:
             async with asyncio.timeout(
                 min(10.0, self._model_timeout) if role is ModelRole.OCR else None

@@ -38,7 +38,7 @@ flowchart LR
         Router --> Gateway[Local inference gateway]
     end
     subgraph Spark
-        ST[Qwen tutor]
+        ST[Mistral 5 Nano tutor]
         SO[PaddleOCR-VL]
     end
     subgraph Desktop

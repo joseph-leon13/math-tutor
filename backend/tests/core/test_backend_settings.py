@@ -9,7 +9,7 @@ TUTOR, OCR = ModelRole.TUTOR, ModelRole.OCR
 
 def test_defaults_are_the_served_model_names_with_no_urls():
     specs = {s.id: s for s in default_backend_specs(Settings(_env_file=None))}
-    assert specs["spark"].endpoints[TUTOR].model == "qwen3.6-35b-a3b"
+    assert specs["spark"].endpoints[TUTOR].model == "mistral-5-nano"
     assert specs["spark"].endpoints[OCR].model == "paddleocr-vl-1.8"
     assert specs["desktop"].endpoints[TUTOR].model == "gemma-4-12b-it"
     assert specs["desktop"].endpoints[OCR].model == "paddleocr-vl-1.8"

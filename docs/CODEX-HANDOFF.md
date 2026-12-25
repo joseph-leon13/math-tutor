@@ -90,8 +90,8 @@ These are spelled out in `CLAUDE.md` and the ADRs.
 
 | Host | Role | Container | Served id | Endpoint | Measured |
 |---|---|---|---|---|---|
-| Spark (vLLM `nvcr.io/nvidia/vllm:26.11-py3`) | tutor | `tutor-qwen` | `qwen3.6-35b-a3b` | `http://spark.taile769f6.ts.net:8000/v1` | 42 tok/s |
-| Spark | ocr | `tutor-paddleocr` (`--trust-remote-code`) | `paddleocr-vl-1.8` | `:8001/v1` | 0.15–0.3 s |
+| Spark (llama.cpp, user service, shared with Aether) | tutor | `mistral-nano.service` | `mistral-5-nano` | `http://spark.taile769f6.ts.net:8000/v1` | 54 tok/s |
+| Spark (vLLM `nvcr.io/nvidia/vllm:26.11-py3`) | ocr | `tutor-paddleocr` (`--trust-remote-code`) | `paddleocr-vl-1.8` | `:8001/v1` | 0.15–0.3 s |
 | Desktop (llama.cpp, digest-pinned) | tutor | `tutor-gemma`, GPU, `-c 16384` | `gemma-4-12b-it` | `http://archlinux.taile769f6.ts.net:8080/v1` | 71–76 tok/s |
 | Desktop | ocr | `tutor-paddleocr`, **CPU** | `paddleocr-vl-1.8` | `:8081/v1` | 0.4–1.0 s |
 
@@ -116,8 +116,9 @@ These are spelled out in `CLAUDE.md` and the ADRs.
   long-lived ssh holds laptop :8000, which is why the backend runs on 8765. It also prints
   harmless `channel N: open failed` noise on every `ssh spark`. Don't edit the owner's ssh config
   without asking.
-- **Spark start time.** The Spark Qwen server needs about 70 s of warmup (torch.compile + CUDA
-  graphs) before `/health` returns 200.
+- **Spark tutor.** Mistral 5 Nano takes about 50 s to load. It always thinks before it answers, and
+  that counts towards `max_tokens`, so the gateway adds `TUTOR_THINKING_TOKENS`. The old Qwen container
+  is stopped, not deleted. Only one of the two can use port 8000.
 
 ## 6. Phase 3 — ink → LaTeX (your next task)
 
