@@ -16,5 +16,5 @@ export const Math = ({ tex, display = false }: MathProps) => {
     [tex, display],
   );
 
-  return <span dangerouslySetInnerHTML={{ __html: html }} />;
+  return <span data-tex={tex} dangerouslySetInnerHTML={{ __html: html }} />;
 };

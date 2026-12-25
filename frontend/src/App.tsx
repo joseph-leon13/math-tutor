@@ -1,3 +1,4 @@
+import { ExploreSelection } from "./features/explore/ExploreSelection";
 import { courseFor, linkedCourse } from "./features/study/courses";
 import { linkedGuide } from "./features/guides/links";
 import { useEffect, useState, useRef } from "react";
@@ -389,6 +390,9 @@ export function App() {
             />
           </main>
         </StudyContext.Provider>
+      )}
+      {!settings && !loading && (!session || !assessment(session)) && (
+        <ExploreSelection key={session?.id ?? route.kind + tab} sessionId={session?.id} />
       )}
       {settings && <ComputeSettings onClose={() => setSettings(false)} />}
     </div>

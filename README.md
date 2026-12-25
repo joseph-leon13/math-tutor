@@ -114,6 +114,12 @@ Select **Guides**, or choose **Read guide** on a subject card. All 21 guides are
 - [Data science & machine learning](http://127.0.0.1:4173/?guide=ml) follows an email classifier from features to loss and a weight update. Later chapters cover trees, clustering, embeddings, evaluation, convolution and attention.
 - [Neural networks](http://127.0.0.1:4173/?guide=neural) starts with a tiny ink grid. Select a matrix row to trace the connections. In chapter 6, step through both passes and apply an update, then compare the next prediction. The examples use half squared error and include the output activation derivative when propagating to the hidden unit. Page references refer to the owner's 223-page PDF of Tariq Rashid’s _Make Your Own Neural Network_. The diagrams are drawn locally and the PDF is not needed to read the guide.
 
+## Explore a passage
+
+Select text in a guide, course or practice notebook, or tap a typeset formula. The exploration panel shows exactly what you picked. Choose **Explain simply**, **Step by step**, **Show an example** or **Go deeper**, or type a question. Press Enter to ask, Shift+Enter for a new line and Escape to close. Use the double arrow to move the panel.
+
+**Search guides** looks up local definitions and worked examples without calling a model. Asking the tutor sends the selection, nearby lesson context and up to four recent exchanges to the local tutor. During practice, it also receives the student-facing problem. A new selection starts a new conversation. The panel does not record grades and is disabled in placement and exams.
+
 ## Courses and practice
 
 Every subject card on the mastery map has **Open course** for lessons and graded practice and **Read guide** for independent reading. Open [Data science & ML](http://127.0.0.1:4173/?course=ml) or [Neural networks](http://127.0.0.1:4173/?course=nn) to begin either course without algebra placement. Each has its own diagnostic sequence, notebook problems, hints, Python experiments and spaced review. The 13 ML lessons and 9 neural network lessons add 198 numerical assignments. Write an exact equation such as `x = 2/15` and check the reading before submitting. You can preview locked lessons and jump to the required prerequisites.

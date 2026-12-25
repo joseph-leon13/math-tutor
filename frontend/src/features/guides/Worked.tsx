@@ -11,7 +11,9 @@ export function Worked({ chapter }: { chapter: Chapter }) {
           Read alongside <em>Make Your Own Neural Network</em> · PDF pp. {chapter.pages}
         </p>
       )}
-      <p className={styles.lead}>{chapter.text}</p>
+      <p data-lesson-intro="" className={styles.lead}>
+        {chapter.text}
+      </p>
       <h2>Language of this chapter</h2>
       <dl>
         {chapter.terms.map(([term, meaning]) => (

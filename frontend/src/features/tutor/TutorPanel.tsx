@@ -1,3 +1,4 @@
+import { Explanation } from "../explore/MathProse";
 import { courseFor } from "../study/courses";
 import { useEffect, useContext, useRef, useState } from "react";
 import { ChevronDownIcon, ChevronUpIcon } from "../icons/Icons.tsx";
@@ -71,15 +72,7 @@ function StepCard({ step, index, solve }: { step: Step; index: number; solve: bo
 }
 const Feedback = ({ text }: { text: string }) => (
   <div className={ui.notice} role="status">
-    {text
-      .split(/(\\\([\s\S]*?\\\)|\$[^$]+\$)/g)
-      .map((part, i) =>
-        i % 2 ? (
-          <Formula key={i} tex={part.startsWith("$") ? part.slice(1, -1) : part.slice(2, -2)} />
-        ) : (
-          part
-        ),
-      )}
+    <Explanation text={text} />
   </div>
 );
 
@@ -181,7 +174,11 @@ export function TutorPanel({
           : undefined;
   const remedial = returning || last?.is_final ? null : session?.remediation_id;
   return (
-    <section aria-label="Tutor" className={isPortrait ? styles.drawer : styles.panel}>
+    <section
+      data-topic={session?.title ?? "Scratch notebook"}
+      aria-label="Tutor"
+      className={isPortrait ? styles.drawer : styles.panel}
+    >
       <div className={styles.header}>
         <div className={styles.identity}>
           <span className={styles.avatar}>T</span>

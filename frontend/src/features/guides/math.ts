@@ -182,22 +182,58 @@ export const math: Guide[] = [
         ],
         steps: [
           [
-            String.raw`g(x)=x+1,\qquad f(u)=u^2`,
-            "The inner rule adds one. The outer rule squares whatever it receives. The name u helps us keep track of the intermediate number.",
-          ],
-          [String.raw`f(g(x))=(x+1)^2`, "Replace u by all of x + 1, including the parentheses."],
-          [
-            String.raw`f(g(2))=(2+1)^2=9`,
-            "Start at the innermost input. Two becomes three, then nine.",
+            String.raw`g(x)=x+1`,
+            "Read this as “g of x equals x plus one.” The letter x stands for whatever number goes into g.",
           ],
           [
-            String.raw`(x+1)^2=9\quad\Rightarrow\quad x+1=3\ \text{or}\ x+1=-3`,
-            "Work backward. Both three and negative three square to nine.",
+            String.raw`f(u)=u^2`,
+            "Read this as “f of u equals u squared.” The letter u names the input to f. We use a different letter to keep the two inputs apart.",
           ],
           [
-            String.raw`x=2\ \text{or}\ x=-4`,
-            "Subtract one from each possibility. Both inputs map to the same output.",
+            String.raw`f(g(2))`,
+            "Read this as “f of g of two.” The parentheses after a function name enclose its input. The whole expression g(2) is the input to f.",
           ],
+          [String.raw`x=2`, "Start with the innermost parentheses. The number inside g is 2."],
+          [String.raw`g(2)=2+1`, "Replace x with 2 on both sides of the rule for g."],
+          [String.raw`g(2)=3`, "Add one to two. This finishes the inner calculation."],
+          [
+            String.raw`f(g(2))=f(3)`,
+            "Replace just g(2) with its value, 3. The outer function still has a job to do.",
+          ],
+          [
+            String.raw`u=3`,
+            "The output of g is now the input to f. That is why u takes the value 3 even though x was 2.",
+          ],
+          [String.raw`f(3)=3^2`, "Replace u with 3 in the rule for f."],
+          [String.raw`3^2=3\times3`, "The little 2 tells us to use two copies of 3 as factors."],
+          [String.raw`3\times3=9`, "Three groups of three make nine."],
+          [String.raw`f(g(2))=9`, "We started with 2, added one, then squared the result."],
+          [
+            String.raw`f(g(x))=f(x+1)`,
+            "Now leave the starting number open. Whatever x is, g passes x + 1 to f.",
+          ],
+          [
+            String.raw`f(x+1)=(x+1)^2`,
+            "Here u is the whole sum x + 1. The parentheses on the right tell us the square applies to both terms together.",
+          ],
+          [
+            String.raw`(x+1)^2=(x+1)(x+1)`,
+            "Squaring a sum means multiplying the entire sum by another copy of itself.",
+          ],
+          [
+            String.raw`(x+1)^2=9`,
+            "Work backward. Which starting numbers give 9? Together they form the preimage, also called the inverse image, of 9.",
+          ],
+          [
+            String.raw`3^2=9,\qquad (-3)^2=9`,
+            "Both signs work because multiplying two negative numbers gives a positive number.",
+          ],
+          [
+            String.raw`x+1=3\quad\text{or}\quad x+1=-3`,
+            "The number we squared was x + 1. It could have been either 3 or −3.",
+          ],
+          [String.raw`x=3-1=2`, "Undo the addition of one in the first case."],
+          [String.raw`x=-3-1=-4`, "Subtract one in the second case too. Both 2 and −4 lead to 9."],
         ],
         why: [
           "Is the square root of 9 also negative three?",

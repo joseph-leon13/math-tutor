@@ -297,7 +297,7 @@ export function CourseView({ board, start, track, read, go }: Props) {
           </button>
         )}
       </aside>
-      <article className={ui.card}>
+      <article data-topic={track.title + " · " + skill.title} className={ui.card}>
         <div className={ui.between}>
           <small>
             Lesson {index + 1} of {course.length} ·{" "}

@@ -364,6 +364,44 @@ async function replay({ origin, host }, backup) {
         "network input",
         chapter + '==="From handwriting to input numbers"',
       );
+      await evaluate(`(()=>{
+        const range = new Range();
+        range.selectNodeContents(document.querySelector("article dt"));
+        getSelection().removeAllRanges();
+        getSelection().addRange(range);
+      })()`);
+      await waitFor(
+        "explore selected term",
+        'document.querySelector("[data-explore] blockquote")?.textContent==="Input layer"',
+      );
+      await click("Search guides");
+      await waitFor(
+        "local reference",
+        'document.querySelector("[data-explore] summary")?.textContent.includes("From handwriting")',
+      );
+      await click("Close exploration");
+      const point = await evaluate(`(()=>{
+        getSelection().removeAllRanges();
+        const math=document.querySelector("article li .katex-html");
+        math.scrollIntoView({block:"center"});
+        const {left,top,width,height}=math.getBoundingClientRect();
+        return {x:left+width/2,y:top+height/2};
+      })()`);
+      for (const type of ["mousePressed", "mouseReleased"]) {
+        await call("Input.dispatchMouseEvent", {
+          type,
+          ...point,
+          pointerType: "pen",
+          button: "left",
+          clickCount: 1,
+        });
+      }
+      await waitFor(
+        "pen-selected formula",
+        'document.querySelector("[data-explore] blockquote [data-tex]")?.dataset.tex===document.querySelector("article li [data-tex]").dataset.tex',
+      );
+      await click("Close exploration");
+      console.log("PASS selection, guide search and pen-selected LaTeX");
       await click("Pixel 1");
       await waitFor(
         "edited pixels",

@@ -141,7 +141,11 @@ export default function Guides({ onChoose, subject, board, start, go }: Props) {
           ))}
         </article>
       ) : (
-        <article className={ui.card} key={guide.subject + chapter.title}>
+        <article
+          data-topic={guide.subject + " · " + chapter.title}
+          className={ui.card}
+          key={guide.subject + chapter.title}
+        >
           <div className={ui.between}>
             <small>
               {guide.subject} · {position + 1} / {guide.chapters.length}
@@ -149,6 +153,7 @@ export default function Guides({ onChoose, subject, board, start, go }: Props) {
             <button onClick={() => show(true)}>Look up a term</button>
           </div>
           <h1>{chapter.title}</h1>
+          <p>Select text or tap a formula to explore it with the tutor.</p>
           <Worked chapter={chapter} />
           {practice?.unlocked ? (
             <button

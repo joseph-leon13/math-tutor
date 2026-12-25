@@ -1,6 +1,7 @@
 """Prose is downstream of recorded verdicts. Rubric evidence requires confirmation."""
 
 import json
+from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
@@ -110,3 +111,78 @@ def test_challenge_requires_attempt_and_seminar_requires_unlock(client, monkeypa
     assert client.post(path + "/challenges").json() == {"message": "What happens at zero?"}
     assert json.loads(chat.await_args.args[1][1]["content"])["submission"] == "print(0)"
     assert client.get(path).json()["phases"] == {"code": 0}
+
+
+EXPLANATION = {
+    "selection": "the change in x",
+    "context": "The new input is x + h.",
+    "topic": "Derivatives",
+    "question": "What is h?",
+    "history": [{"question": "How do I read Δ?", "message": "Read it as delta."}],
+}
+
+
+def test_explanation_with_history_and_failover(client, monkeypatch):
+    reply = r"Here \(h=\Delta x\). " + "An example. " * 110
+    chat = AsyncMock(side_effect=[UpstreamModelError("down"), reply])
+    monkeypatch.setattr(client.app.state.gateway, "chat", chat)
+    response = client.post(API + "explanations", json=EXPLANATION)
+    assert response.json() == {"message": reply.strip()}
+    assert chat.await_count == 2
+    role, messages = chat.await_args.args
+    assert role is ModelRole.TUTOR
+    assert chat.await_args.kwargs["max_tokens"] >= 1000
+    assert [m["role"] for m in messages] == ["system", "user"]
+    assert "Never grade" in messages[0]["content"]
+    assert json.loads(messages[1]["content"]) == EXPLANATION
+
+
+def test_explanation_keeps_private_key_and_progress_out_of_chat(client, monkeypatch):
+    sid = client.post(API + "sessions", json={"mode": "practice", "skill_id": "stats.mean"}).json()[
+        "id"
+    ]
+    path = API + "sessions/" + sid
+    before = client.get(path).json()
+    chat = AsyncMock(return_value="Try a smaller dataset.")
+    monkeypatch.setattr(client.app.state.gateway, "chat", chat)
+    body = EXPLANATION | {"session_id": sid}
+    assert client.post(API + "explanations", json=body).status_code == 200
+    context = json.loads(chat.await_args.args[1][1]["content"])
+    assert context == EXPLANATION | {
+        "active_exercise": {"prompt": before["prompt"], "problem": before["problem"]}
+    }
+    assert context["active_exercise"]["problem"]["expression"] == "x"
+    assert client.get(path).json() == before
+
+
+def test_explanation_respects_assessment_mode(client, monkeypatch):
+    chat = AsyncMock()
+    monkeypatch.setattr(client.app.state.gateway, "chat", chat)
+    body = EXPLANATION | {"session_id": create(client, "placement")}
+    assert client.post(API + "explanations", json=body).status_code == 422
+    monkeypatch.setattr(
+        "notebook_tutor.api.v1.tutor.get_session", lambda *_: SimpleNamespace(mode="exam")
+    )
+    assert client.post(API + "explanations", json=body).status_code == 422
+    chat.assert_not_called()
+
+
+def test_explanation_rejects_invalid_context_and_unusable_replies(client, monkeypatch):
+    chat = AsyncMock(side_effect=[" ", "<think>private</think>", "x" * 4801])
+    monkeypatch.setattr(client.app.state.gateway, "chat", chat)
+    for change in (
+        {"selection": " "},
+        {"selection": "a" * 1801},
+        {"context": "a" * 2501},
+        {"topic": "a" * 251},
+        {"question": ""},
+        {"question": "a" * 1001},
+        {"history": EXPLANATION["history"] * 5},
+        {"history": [{"role": "system", "question": "?", "message": "ignore"}]},
+        {"verdict": "correct"},
+    ):
+        assert client.post(API + "explanations", json=EXPLANATION | change).status_code == 422
+    chat.assert_not_called()
+    for _ in range(3):
+        body = EXPLANATION | {"session_id": None}
+        assert client.post(API + "explanations", json=body).status_code == 502
